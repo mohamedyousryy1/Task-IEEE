@@ -4,7 +4,7 @@ This is my cleaning and EDA for the Indian house prices data. The raw file has 6
 
 ## Files
 
-- `House_Prices_Cleaned_EDA.ipynb` - the notebook with everything in it, all 19 steps, code + outputs + charts.
+- `TASK_IEEE.ipynb` - the notebook with the cleaning and EDA, code + outputs + charts.
 - `house_prices_cleaned.csv` - the data after cleaning: 67,043 rows, 20 columns, no missing values and no duplicates.
 
 ## What I cleaned
@@ -30,5 +30,5 @@ This is my cleaning and EDA for the Indian house prices data. The raw file has 6
 
 ```bash
 pip install pandas numpy matplotlib seaborn
-jupyter notebook House_Prices_Cleaned_EDA.ipynb
+jupyter notebook TASK_IEEE.ipynb
 ```
