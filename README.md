@@ -4,27 +4,27 @@ This is my cleaning and EDA for the Indian house prices data. The raw file has 6
 
 ## Files
 
-- `TASK_IEEE.ipynb` - the notebook with the cleaning and EDA, code + outputs + charts.
-- `house_prices_cleaned.csv` - the data after cleaning: 67,043 rows, 20 columns, no missing values and no duplicates.
+- `TASK_IEEE.ipynb` - the notebook with the cleaning and EDA, 28 code cells and 7 charts, code + outputs.
+- `house_prices_cleaned.csv` - the data after cleaning: 63,726 rows, 18 columns, no missing values and no duplicates.
 
 ## What I cleaned
 
 - Dropped the columns that were no use: `Index`, `Dimensions` and `Plot Area` (both 100% empty), `Status` (only one value) and `Description` (just repeats the title).
-- `Amount`: it was text like `42 Lac` or `1.60 Cr`, so I converted Lac x100,000 and Cr x10,000,000. `Call for Price` became NaN and I filled it with the median amount of the same city.
-- `Price` (per sqft): threw out the impossible ones (0 or over 100,000) and filled the missing ones with the city median.
-- `Carpet Area` and `Super Area`: text with mixed units (sqft, sqyrd, sqm, marla, kanal, acre...), I converted everything to sqft. Where one was missing I used the other one, then the median for the rest.
-- `Floor`: split `10 out of 11` into floor number and total floors (Ground = 0).
+- `Amount`: it was text like `42 Lac` or `1.60 Cr`, so I converted Lac x100,000 and Cr x10,000,000. `Call for Price` and anything without a number became NaN, and those rows were dropped.
+- `Price` (per sqft): set the 0 and negative prices to NaN and filled the missing ones with the median of the same city (then the overall median).
+- `Carpet Area` and `Super Area`: text with mixed units (sqft, sqyrd, sqm, marla, kanal, acre...), I converted everything to sqft. I also threw out areas under 100 or over 20,000 sqft as impossible. Where one was missing I used the other one, then the median for the rest.
+- `Floor`: split `10 out of 11` into floor number and total floors (Ground = 0, basements = -1).
 - `Bathroom` / `Balcony`: they were text because of `> 10`, so I replaced that with 11 and converted to numbers.
 - `Car Parking`: split into a count and a type (Covered / Open).
 - The rest of the text columns: filled the small gaps with the most common value, and the big gaps with `Unknown`.
 
 ## What I found
 
-- Prices are skewed to the right, so the median is the honest number here: 5,022 rupees/sqft and 6.5M rupees in total.
-- Mumbai is way more expensive than everywhere else (median 20,923 per sqft, about 4x the overall median). Then New Delhi and Thane.
-- Bigger flats cost more: the median amount goes from 2.7M (1 bathroom) to 9.1M (3 bathrooms) to 20M (4 bathrooms).
-- Area looked like it had nothing to do with price, but that was just 12 crazy areas up to 65M sqft messing up the correlation. Without them it is 0.63.
-- The things that move with price most are total amount, bathrooms and BHK.
+- Prices are skewed to the right, so the median is the honest number here: 5,060 rupees/sqft and 6.5M rupees in total.
+- Mumbai is way more expensive than everywhere else (median 20,923 per sqft, about 4x the overall median). Then New Delhi (11,042) and Thane (9,854).
+- Bigger flats cost more: the median amount goes from 2.55M (1 bathroom) to 9.45M (3 bathrooms) to 20.45M (4 bathrooms).
+- Area barely moves with price per sqft (correlation 0.02), even after throwing out the impossible areas. It does move with the total amount though (0.70 by rank).
+- The things that move with price most are total amount, bathrooms, carpet area and BHK.
 
 ## How to run it
 
