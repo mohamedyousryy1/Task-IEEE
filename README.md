@@ -5,7 +5,7 @@ This is my cleaning and EDA for the Indian house prices data. The raw file has 6
 ## Files
 
 - `TASK_IEEE.ipynb` - the notebook with the cleaning and EDA, 28 code cells and 7 charts, code + outputs.
-- `house_prices_cleaned.csv` - the data after cleaning: 63,726 rows, 18 columns, no missing values and no duplicates.
+- `house_prices_cleaned.csv.gz` - the data after cleaning: 63,726 rows, 18 columns, no missing values and no duplicates. Pandas reads it directly with `pd.read_csv('house_prices_cleaned.csv.gz')`.
 
 ## What I cleaned
 
